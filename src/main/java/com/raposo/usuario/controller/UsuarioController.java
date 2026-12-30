@@ -1,9 +1,8 @@
 package com.raposo.usuario.controller;
 
 
-import com.raposo.usuario.business.DTO.EnderecoDTO;
-import com.raposo.usuario.business.DTO.TelefoneDTO;
-import com.raposo.usuario.business.DTO.UsuarioDTO;
+import com.raposo.usuario.business.DTO.request.*;
+import com.raposo.usuario.business.DTO.response.*;
 import com.raposo.usuario.business.UsuarioService;
 import com.raposo.usuario.business.ViaCepService;
 import com.raposo.usuario.infrastructure.client.ViaCepDTO;
@@ -36,21 +35,21 @@ public class UsuarioController {
     @Operation(summary = "Salvar Usuarios", description = "Cria um novo Usuario")
     @ApiResponse(responseCode = "200", description = "Usuario salva com sucesso")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
-    public ResponseEntity<UsuarioDTO> salvaUsuario(@RequestBody UsuarioDTO usuarioDTO){
-       return ResponseEntity.ok(usuarioService.salvaUsuario(usuarioDTO));
+    public ResponseEntity<UsuarioDTOResponse> salvaUsuario(@RequestBody UsuarioDTORequest usuarioDTORequest){
+       return ResponseEntity.ok(usuarioService.salvaUsuario(usuarioDTORequest));
     }
 
     @PostMapping("/login")
     @Operation(summary = "Login de Usuario", description = "Login de Usuario")
     @ApiResponse(responseCode = "200", description = "Usuario logado com sucesso")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
-    public ResponseEntity<String> login(@RequestBody UsuarioDTO usuarioDTO){
-        return ResponseEntity.ok(usuarioService.autenticarUsuario(usuarioDTO));
+    public ResponseEntity<String> login(@RequestBody UsuarioDTORequest usuarioDTORequest){
+        return ResponseEntity.ok(usuarioService.autenticarUsuario(usuarioDTORequest));
 
     }
 
     @GetMapping
-    public ResponseEntity<UsuarioDTO> buscaUsuarioPorEmail(@RequestParam("email") String email){
+    public ResponseEntity<UsuarioDTOResponse> buscaUsuarioPorEmail(@RequestParam("email") String email){
         return ResponseEntity.ok(usuarioService.buscarUsuarioPorEmail(email));
     }
 
@@ -61,27 +60,27 @@ public class UsuarioController {
     }
 
     @PutMapping
-    public ResponseEntity<UsuarioDTO> atualizaDadosUsuario(@RequestBody UsuarioDTO dto, @RequestHeader("Authorization") String token){
+    public ResponseEntity<UsuarioDTOResponse> atualizaDadosUsuario(@RequestBody UsuarioDTORequest dto, @RequestHeader("Authorization") String token){
         return ResponseEntity.ok(usuarioService.atualizaDadosUsuario(token, dto));
     }
 
     @PutMapping("/endereco")
-    public ResponseEntity<EnderecoDTO> atualizaDadosEndereco(@RequestBody EnderecoDTO dto, @RequestParam("id") Long id){
+    public ResponseEntity<EnderecoDTOResponse> atualizaDadosEndereco(@RequestBody EnderecoDTORequest dto, @RequestParam("id") Long id){
         return ResponseEntity.ok(usuarioService.atualizaEndereco(id, dto));
     }
 
     @PutMapping("/telefone")
-    public ResponseEntity<TelefoneDTO> atualizaDadosTelefone(@RequestBody TelefoneDTO dto, @RequestParam("id") Long id){
+    public ResponseEntity<TelefoneDTOResponse> atualizaDadosTelefone(@RequestBody TelefoneDTORequest dto, @RequestParam("id") Long id){
         return ResponseEntity.ok(usuarioService.atualizaTelefone(id, dto));
     }
 
     @PostMapping("/endereco")
-    public ResponseEntity<EnderecoDTO> cadastraEndereco(@RequestBody EnderecoDTO dto, @RequestHeader("Authorization") String token){
+    public ResponseEntity<EnderecoDTOResponse> cadastraEndereco(@RequestBody EnderecoDTORequest dto, @RequestHeader("Authorization") String token){
         return ResponseEntity.ok(usuarioService.cadastraEndereco(token, dto));
     }
 
     @PostMapping("/telefone")
-    public ResponseEntity<TelefoneDTO> cadastraTelefone(@RequestBody TelefoneDTO dto, @RequestHeader("Authorization") String token){
+    public ResponseEntity<TelefoneDTOResponse> cadastraTelefone(@RequestBody TelefoneDTORequest dto, @RequestHeader("Authorization") String token){
         return ResponseEntity.ok(usuarioService.cadastraTelefone(token, dto));
     }
 
