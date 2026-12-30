@@ -15,7 +15,7 @@ Microsserviço responsável pelo **cadastro de usuários**, pela **autenticaçã
 
 ## 🧰 Tecnologias
 
-Java · Spring Boot · Spring Security + JWT · Spring Data JPA · PostgreSQL · Swagger/OpenAPI · Docker
+Java 21 · Spring Boot 4 · Spring Security + JWT · Spring Data JPA · PostgreSQL · Gradle · JUnit 5 · Mockito · AssertJ · Swagger/OpenAPI · Docker · GitHub Actions
 
 ## 🔌 Endpoints
 
@@ -77,7 +77,7 @@ Use o **Docker Compose do BFF**, que sobe este serviço junto com o PostgreSQL e
 ```bash
 docker run --name postgres-usuario \
   -e POSTGRES_DB=db_usuario -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin \
-  -p 5432:5432 -d postgres:16
+  -p 5432:5432 -d postgres:17
 ```
 
 2. Rode a aplicação (use o comando que corresponde ao arquivo de build do projeto, `pom.xml` ou `build.gradle`):
@@ -85,6 +85,7 @@ docker run --name postgres-usuario \
 ```bash
 ./mvnw spring-boot:run      # Maven
 ./gradlew bootRun           # Gradle
+./gradlew bootRun
 ```
 
 3. Acesse o Swagger: http://localhost:8080/swagger-ui/index.html
@@ -94,6 +95,28 @@ docker run --name postgres-usuario \
 - [BFF Agendador de Tarefas](https://github.com/BrunoSBelli/bff-agendador-tarefas): ponto de entrada do sistema
 - [agendador_de_tarefas](https://github.com/BrunoSBelli/agendador_de_tarefas): tarefas por usuário
 - [notificacao](https://github.com/BrunoSBelli/notificacao): envio de e-mails
+
+## 🧪 Testes
+
+O projeto tem testes para as três partes principais:
+
+| Camada | O que é verificado | Ferramentas |
+|---|---|---|
+| Converter | Conversão e atualização entre DTOs e entidades | JUnit 5, AssertJ |
+| Service | Regras de negócio, com dependências simuladas | JUnit 5, Mockito |
+| Controller | Rotas, parâmetros e status HTTP | MockMvc, Mockito |
+
+Há também um teste que sobe a aplicação (`contextLoads`) e **precisa do PostgreSQL rodando**.
+
+```bash
+./gradlew test
+```
+
+No Windows (PowerShell), use `.\gradlew test`.
+
+## 🔄 Integração contínua
+
+A cada pull request para a `master`, o **GitHub Actions** sobe um PostgreSQL temporário, compila o projeto e roda os testes.
 
 ## 👤 Autor
 
