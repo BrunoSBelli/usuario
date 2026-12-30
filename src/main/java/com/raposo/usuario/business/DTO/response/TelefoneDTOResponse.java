@@ -1,4 +1,4 @@
-package com.raposo.usuario.business.DTO;
+package com.raposo.usuario.business.DTO.response;
 
 import lombok.*;
 
@@ -7,7 +7,8 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class TelefoneDTO {
+public class TelefoneDTOResponse {
+
 
     private Long id;
     private String numero;

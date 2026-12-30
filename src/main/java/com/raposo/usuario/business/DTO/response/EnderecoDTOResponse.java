@@ -1,4 +1,4 @@
-package com.raposo.usuario.business.DTO;
+package com.raposo.usuario.business.DTO.response;
 
 
 import lombok.*;
@@ -8,7 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class EnderecoDTO {
+public class EnderecoDTOResponse {
 
 
     private Long id;
