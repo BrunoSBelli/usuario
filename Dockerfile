@@ -1,7 +1,7 @@
 FROM gradle:9-jdk21 AS build
 WORKDIR /app
 COPY . .
-run gradle build --no-daemon
+RUN gradle bootJar --no-daemon
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
